@@ -15,13 +15,21 @@ creates the grouped task directory and uses [Worktrunk](https://worktrunk.dev)
 ## Install
 
 ```bash
-cargo install --git https://github.com/yoyoyeti/multitrunk
+cargo install multitrunk
 ```
 
-Or from a checkout:
+Requires [Worktrunk](https://worktrunk.dev) (`wt`) on your `PATH`.
+
+From a checkout:
 
 ```bash
 git clone https://github.com/yoyoyeti/multitrunk && cd multitrunk && cargo install --path .
+```
+
+Or install a specific revision from GitHub:
+
+```bash
+cargo install --git https://github.com/yoyoyeti/multitrunk
 ```
 
 ## Shell completions

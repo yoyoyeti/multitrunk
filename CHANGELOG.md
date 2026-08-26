@@ -4,7 +4,7 @@
 
 ## 0.1.0 — Open-source release
 
-- Initial public release on GitHub.
+- Publish to crates.io as the `multitrunk` crate (binary: `mt`).
 - feat: per-repo `ancestry` in task `.mt.toml` (nearest entry drives status/push).
 - feat: `mt diff --against` / `--dirty` / `--targets`.
 - feat: hook subprocesses inherit the rendered `[env]` block.

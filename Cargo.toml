@@ -1,13 +1,14 @@
 [package]
-name = "mt"
+name = "multitrunk"
 version = "0.1.0"
 edition = "2021"
-description = "multitrunk: multi-repo worktree coordination on top of worktrunk"
+description = "Multi-repo git worktree coordination on top of Worktrunk"
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/yoyoyeti/multitrunk"
 authors = ["Zac Harwood <zachary.harwood@icloud.com>"]
-publish = false
+keywords = ["git", "worktree", "worktrunk", "multitrunk"]
+categories = ["command-line-utilities", "development-tools"]
 
 [[bin]]
 name = "mt"
