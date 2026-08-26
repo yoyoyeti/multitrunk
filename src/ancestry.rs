@@ -82,7 +82,7 @@ pub fn live_ancestry(worktree: &Path, ancestry: &[String]) -> Result<Vec<String>
     Ok(live)
 }
 
-pub fn nearest<'a>(ancestry: &'a [String]) -> Option<&'a str> {
+pub fn nearest(ancestry: &[String]) -> Option<&str> {
     ancestry.last().map(|s| s.as_str())
 }
 
