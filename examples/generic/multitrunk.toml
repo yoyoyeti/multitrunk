@@ -1,0 +1,22 @@
+trees-dir = "trees"
+
+[[repositories]]
+name = "api"
+
+[[repositories]]
+name = "web"
+
+[[repositories]]
+name = "worker"
+default = false
+
+# Optional: force one base branch across all repos. When unset, each repo
+# forks from its own origin/HEAD default branch.
+# base = "main"
+
+# [[hooks]]
+# on = "post-create"
+# name = "bootstrap"
+# blocking = true
+# scope = "per-repo"
+# command = ["npm", "ci"]
