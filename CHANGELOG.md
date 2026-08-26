@@ -1,0 +1,13 @@
+# Changelog
+
+## Unreleased
+
+## 0.1.0 — Open-source release
+
+- Initial public release on GitHub.
+- feat: per-repo `ancestry` in task `.mt.toml` (nearest entry drives status/push).
+- feat: `mt diff --against` / `--dirty` / `--targets`.
+- feat: hook subprocesses inherit the rendered `[env]` block.
+- fix: `[links]` file targets are created as files, not directories.
+- fix: `mt doctor` reports invalid config distinctly from missing config.
+- fix: `mt status <bad-task-name>` errors with "no such task".

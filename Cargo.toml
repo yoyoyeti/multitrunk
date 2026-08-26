@@ -1,0 +1,26 @@
+[package]
+name = "mt"
+version = "0.1.0"
+edition = "2021"
+description = "multitrunk: multi-repo worktree coordination on top of worktrunk"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/yoyoyeti/multitrunk"
+authors = ["Zac Harwood <zachary.harwood@icloud.com>"]
+publish = false
+
+[[bin]]
+name = "mt"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+serde_json = "1"
+anyhow = "1"
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"

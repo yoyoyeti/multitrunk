@@ -1,0 +1,5 @@
+/target
+/.worktrees
+/.superpowers/
+.idea/
+mt-bench-*.jsonl
