@@ -37,14 +37,7 @@ pub fn run(
     bench: &mut crate::bench::Bench,
 ) -> Result<()> {
     let color = !opts.json && term::stdout_color_enabled();
-    run_with_writer(
-        ctx,
-        task,
-        opts,
-        color,
-        &mut std::io::stdout().lock(),
-        bench,
-    )
+    run_with_writer(ctx, task, opts, color, &mut std::io::stdout().lock(), bench)
 }
 
 struct ProbedRepo {
@@ -124,11 +117,8 @@ fn run_with_writer(
         .max(1)
         .min(names.len().max(1));
     let next = AtomicUsize::new(0);
-    let results: Mutex<Vec<Option<Result<Option<ProbedRepo>>>>> = Mutex::new(
-        std::iter::repeat_with(|| None)
-            .take(names.len())
-            .collect(),
-    );
+    let results: Mutex<Vec<Option<Result<Option<ProbedRepo>>>>> =
+        Mutex::new(std::iter::repeat_with(|| None).take(names.len()).collect());
     std::thread::scope(|scope| {
         for _ in 0..workers {
             scope.spawn(|| loop {
@@ -758,9 +748,12 @@ mod tests {
         std::fs::write(wtree.join("t.txt"), "t\n").unwrap();
         git(&["add", "t.txt"]);
         git(&["commit", "-m", "task-work"]);
-        Manifest::new(task, vec![(repo.into(), vec!["main".into(), "parent".into()])])
-            .save(&ctx.task_dir(task))
-            .unwrap();
+        Manifest::new(
+            task,
+            vec![(repo.into(), vec!["main".into(), "parent".into()])],
+        )
+        .save(&ctx.task_dir(task))
+        .unwrap();
 
         let mut opts = default_opts();
         opts.against = Some("parent".into());
@@ -942,7 +935,8 @@ mod tests {
         )
         .unwrap_err();
         assert!(
-            err.to_string().contains("against `no-such-ref` not found in any repo"),
+            err.to_string()
+                .contains("against `no-such-ref` not found in any repo"),
             "{err}"
         );
         assert!(output.is_empty());
@@ -1032,12 +1026,8 @@ mod tests {
     #[test]
     fn targets_json_lists_live_ancestors_nearest_first() {
         let tmp = tempfile::tempdir().unwrap();
-        let (ctx, _) = setup_task_repo_with_ancestry(
-            &tmp,
-            "task",
-            "repo",
-            vec!["main".into(), "gone".into()],
-        );
+        let (ctx, _) =
+            setup_task_repo_with_ancestry(&tmp, "task", "repo", vec!["main".into(), "gone".into()]);
         let mut opts = default_opts();
         opts.targets = true;
         let value = run_json(&ctx, "task", opts);

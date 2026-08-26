@@ -70,8 +70,7 @@ impl Bench {
         }
         let t_ms = self.start.elapsed().as_millis();
         let t_epoch_ms = epoch_ms();
-        self.events
-            .push((phase.to_string(), t_ms, t_epoch_ms));
+        self.events.push((phase.to_string(), t_ms, t_epoch_ms));
     }
 
     /// Appends any pending events to the output file and clears them. Append
@@ -219,7 +218,9 @@ mod tests {
         assert_eq!(lines[1]["run_id"], "mt-run-7");
         assert!(lines[0]["t_ms"].as_u64().unwrap() <= lines[1]["t_ms"].as_u64().unwrap());
         assert!(lines[0]["t_epoch_ms"].as_u64().is_some());
-        assert!(lines[0]["t_epoch_ms"].as_u64().unwrap() <= lines[1]["t_epoch_ms"].as_u64().unwrap());
+        assert!(
+            lines[0]["t_epoch_ms"].as_u64().unwrap() <= lines[1]["t_epoch_ms"].as_u64().unwrap()
+        );
         std::env::remove_var("MT_BENCH_RUN_ID");
     }
 
@@ -293,7 +294,9 @@ mod tests {
         let parts: Vec<&str> = rest.split('-').collect();
         assert_eq!(parts.len(), 2, "expected <pid>-<timestamp>, got {rest}");
         assert!(
-            parts.iter().all(|p| !p.is_empty() && p.chars().all(|c| c.is_ascii_digit())),
+            parts
+                .iter()
+                .all(|p| !p.is_empty() && p.chars().all(|c| c.is_ascii_digit())),
             "expected two numeric segments, got {rest}"
         );
     }

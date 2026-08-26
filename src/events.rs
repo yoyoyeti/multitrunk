@@ -262,8 +262,8 @@ mod tests {
             r#"{"event":"hook_start","hook":"lint","blocking":true}"#
         );
 
-        let json = serde_json::to_string(&hook_start("lint", false, Some("api"), Some("/w/t")))
-            .unwrap();
+        let json =
+            serde_json::to_string(&hook_start("lint", false, Some("api"), Some("/w/t"))).unwrap();
         assert_eq!(
             json,
             r#"{"event":"hook_start","hook":"lint","blocking":false,"repo":"api","dir":"/w/t"}"#

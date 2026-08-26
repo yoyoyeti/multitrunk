@@ -198,10 +198,7 @@ base = "web-integration-tests"
     #[test]
     fn writes_ancestry_not_base() {
         let dir = tempfile::tempdir().unwrap();
-        let m = Manifest::new(
-            "t",
-            vec![("api".into(), vec!["main".into(), "p".into()])],
-        );
+        let m = Manifest::new("t", vec![("api".into(), vec!["main".into(), "p".into()])]);
         m.save(dir.path()).unwrap();
         let text = std::fs::read_to_string(dir.path().join(".mt.toml")).unwrap();
         assert!(text.contains("ancestry"));

@@ -533,8 +533,7 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         let ctx = test_ctx(&tmp);
         write_task(&tmp, &["api", "web"]);
-        let probe =
-            MapProbe::new(&[("api", Ok("")), ("web", Ok(""))]).with_unpushed(&[("web", 2)]);
+        let probe = MapProbe::new(&[("api", Ok("")), ("web", Ok(""))]).with_unpushed(&[("web", 2)]);
 
         let check = check_task(&ctx, "t", &probe).unwrap();
 

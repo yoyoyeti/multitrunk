@@ -213,7 +213,9 @@ fn main() -> anyhow::Result<()> {
             wait_hooks,
         } => {
             commands::new::validate_output_mode(json, events)?;
-            commands::new::run(&ctx, &task, repos, base, json, events, wait_hooks, &mut bench)?;
+            commands::new::run(
+                &ctx, &task, repos, base, json, events, wait_hooks, &mut bench,
+            )?;
         }
         Command::Attach {
             task,

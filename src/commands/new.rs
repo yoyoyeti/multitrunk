@@ -883,8 +883,7 @@ mod tests {
             );
 
         let bases =
-            resolve_repo_bases(&ctx, Some("parent"), &repos(&["api", "web"]), None, &ops)
-                .unwrap();
+            resolve_repo_bases(&ctx, Some("parent"), &repos(&["api", "web"]), None, &ops).unwrap();
 
         assert_eq!(
             bases,
@@ -944,8 +943,7 @@ mod tests {
         let ops = ControlledOps::with_barrier(1)
             .with_branch(ctx.repo_worktree("parent", "api"), Some("feature"));
 
-        let bases =
-            resolve_repo_bases(&ctx, Some("parent"), &repos(&["api"]), None, &ops).unwrap();
+        let bases = resolve_repo_bases(&ctx, Some("parent"), &repos(&["api"]), None, &ops).unwrap();
 
         assert_eq!(bases, vec![("api".to_string(), "feature".to_string())]);
         // And with no parent, config base still applies.
@@ -963,14 +961,9 @@ mod tests {
             .with_branch(ctx.repo_worktree("parent", "api"), Some("parent"))
             .with_branch(ctx.canonical_repo("worker"), Some("master"));
 
-        let bases = resolve_repo_bases(
-            &ctx,
-            Some("parent"),
-            &repos(&["api", "worker"]),
-            None,
-            &ops,
-        )
-        .unwrap();
+        let bases =
+            resolve_repo_bases(&ctx, Some("parent"), &repos(&["api", "worker"]), None, &ops)
+                .unwrap();
 
         assert_eq!(
             bases,
@@ -990,8 +983,7 @@ mod tests {
             .with_branch(ctx.repo_worktree("parent", "api"), None)
             .with_branch(ctx.canonical_repo("api"), Some("main"));
 
-        let bases =
-            resolve_repo_bases(&ctx, Some("parent"), &repos(&["api"]), None, &ops).unwrap();
+        let bases = resolve_repo_bases(&ctx, Some("parent"), &repos(&["api"]), None, &ops).unwrap();
 
         assert_eq!(bases, vec![("api".to_string(), "main".to_string())]);
     }

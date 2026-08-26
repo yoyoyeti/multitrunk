@@ -30,7 +30,8 @@ fn run_with_writer(
             .iter()
             .map(|r| {
                 let w = ctx.repo_worktree(task, &r.name);
-                wt::repo_has_changes(&w, r.nearest(), r.branch_name(task)).map(|changed| (r, changed))
+                wt::repo_has_changes(&w, r.nearest(), r.branch_name(task))
+                    .map(|changed| (r, changed))
             })
             .collect::<Result<Vec<_>>>()?
             .into_iter()

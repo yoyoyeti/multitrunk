@@ -23,12 +23,7 @@ pub enum Confirm {
     Force,
 }
 
-pub fn run(
-    ctx: &Ctx,
-    task: &str,
-    opts: RmOptions,
-    bench: &mut crate::bench::Bench,
-) -> Result<()> {
+pub fn run(ctx: &Ctx, task: &str, opts: RmOptions, bench: &mut crate::bench::Bench) -> Result<()> {
     crate::commands::new::validate_output_mode(opts.json, opts.events)?;
 
     if opts.check {

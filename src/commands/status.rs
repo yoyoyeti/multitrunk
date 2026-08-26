@@ -528,15 +528,7 @@ name = "missing"
 
     #[test]
     fn human_render_all_clear_summary() {
-        let rows = vec![row(
-            "api",
-            "main",
-            "ok",
-            0,
-            0,
-            false,
-            wt::PushState::Pushed,
-        )];
+        let rows = vec![row("api", "main", "ok", 0, 0, false, wt::PushState::Pushed)];
         let text = render_task("ok", &rows, Style::new(false));
         assert!(text.contains("1 repo · all clear"));
         assert!(text.contains("synced"));
