@@ -65,7 +65,17 @@ jobs:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
         run: |
           VERSION="${{ steps.ver.outputs.version }}"
-          if curl -sf "https://crates.io/api/v1/crates/multitrunk/${VERSION}" >/dev/null; then
+          # crates.io requires a User-Agent; also allow a short index lag after
+          # a local `cargo publish` that raced the tag push.
+          if curl -sfA "yoyoyeti-multitrunk-ci" \
+              "https://crates.io/api/v1/crates/multitrunk/${VERSION}" >/dev/null; then
+            echo "multitrunk ${VERSION} already on crates.io; skipping publish"
+            exit 0
+          fi
+          # Retry once after a brief wait for sparse-index propagation.
+          sleep 15
+          if curl -sfA "yoyoyeti-multitrunk-ci" \
+              "https://crates.io/api/v1/crates/multitrunk/${VERSION}" >/dev/null; then
             echo "multitrunk ${VERSION} already on crates.io; skipping publish"
             exit 0
           fi

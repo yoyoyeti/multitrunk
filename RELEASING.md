@@ -19,8 +19,16 @@ Releases are **tag-driven**. CI on `main` only validates. Pushing an annotated
    - `cargo publish --locked` (needs repo secret `CARGO_REGISTRY_TOKEN`)
    - creates a GitHub Release
 
-One-time: create a crates.io API token and add it as
-`CARGO_REGISTRY_TOKEN` under the repo’s Actions secrets.
+One-time setup: create a [crates.io API token](https://crates.io/settings/tokens)
+and add it as the repo Actions secret `CARGO_REGISTRY_TOKEN`:
+
+```bash
+gh secret set CARGO_REGISTRY_TOKEN --repo yoyoyeti/multitrunk
+```
+
+Until that secret exists, publish with `cargo publish --locked` locally **before**
+pushing the tag; the workflow skips upload when the version is already on
+crates.io (and still creates the GitHub Release).
 
 ## multitrunk-herdr-plugin
 
