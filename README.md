@@ -32,6 +32,15 @@ Or install a specific revision from GitHub:
 cargo install --git https://github.com/yoyoyeti/multitrunk
 ```
 
+## Updating
+
+```bash
+cargo install multitrunk --force
+```
+
+Pin a release with `cargo install multitrunk --version X.Y.Z`. Maintainers:
+see [`RELEASING.md`](RELEASING.md).
+
 ## Shell completions
 
 Static completions plus task-name completion for zsh:

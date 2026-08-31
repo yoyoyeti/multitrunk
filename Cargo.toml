@@ -1,6 +1,6 @@
 [package]
 name = "multitrunk"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Multi-repo git worktree coordination on top of Worktrunk"
 license = "MIT"

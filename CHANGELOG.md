@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.1.1 — 2026-08-31
+
+- fix: clippy `needless_lifetimes` on `ancestry::nearest` (Rust 1.98).
+- chore: rustfmt cleanups for CI.
+
 ## 0.1.0 — Open-source release
 
 - Publish to crates.io as the `multitrunk` crate (binary: `mt`).

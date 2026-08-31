@@ -1,0 +1,85 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parse tag version
+        id: ver
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          case "$TAG" in
+            v*) VERSION="${TAG#v}" ;;
+            *) echo "Tag must look like v0.1.0, got: $TAG"; exit 1 ;;
+          esac
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Verify Cargo.toml version matches tag
+        run: |
+          crate_version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          if [ "$crate_version" != "${{ steps.ver.outputs.version }}" ]; then
+            echo "Cargo.toml version ($crate_version) != tag version (${{ steps.ver.outputs.version }})"
+            exit 1
+          fi
+
+      - name: Extract changelog notes
+        id: notes
+        run: |
+          VERSION="${{ steps.ver.outputs.version }}"
+          awk -v ver="$VERSION" '
+            $0 ~ "^## " ver "( |$| —| -)" {flag=1; next}
+            /^## / {flag=0}
+            flag {print}
+          ' CHANGELOG.md > /tmp/notes.md
+          if [ ! -s /tmp/notes.md ]; then
+            echo "No CHANGELOG.md section for $VERSION" >&2
+            exit 1
+          fi
+          {
+            echo "## Install"
+            echo
+            echo '```bash'
+            echo "cargo install multitrunk --version ${VERSION}"
+            echo '```'
+            echo
+            echo "## Changes"
+            echo
+            cat /tmp/notes.md
+          } > /tmp/body.md
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Publish to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          VERSION="${{ steps.ver.outputs.version }}"
+          if curl -sf "https://crates.io/api/v1/crates/multitrunk/${VERSION}" >/dev/null; then
+            echo "multitrunk ${VERSION} already on crates.io; skipping publish"
+            exit 0
+          fi
+          if [ -z "$CARGO_REGISTRY_TOKEN" ]; then
+            echo "CARGO_REGISTRY_TOKEN secret is not set, and ${VERSION} is not on crates.io yet." >&2
+            echo "Add the secret, or cargo publish locally before pushing the tag." >&2
+            exit 1
+          fi
+          cargo publish --locked
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.ver.outputs.tag }}" \
+            --title "multitrunk ${{ steps.ver.outputs.version }}" \
+            --notes-file /tmp/body.md
